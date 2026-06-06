@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRMS — Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h2>🏥 MRMS — CareTrack Clinic</h2>
+  <div class="nav-right">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="doctors.html">Shifokorlar</a>
+    <a href="patients.html">Bemorlar</a>
+    <a href="diseases.html">Kasalliklar</a>
+    <span class="user-badge" id="user-badge">...</span>
+    <button class="btn-logout" onclick="logout()">Chiqish</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="page-header">
+    <div>
+      <h1 id="greeting">Xayrli kun!</h1>
+      <span id="role-info"></span>
+    </div>
+  </div>
+
+  <!-- Statistika kartochkalari -->
+  <div class="dashboard-cards">
+    <div class="dashboard-card" onclick="location.href='doctors.html'">
+      <div class="icon">👨‍⚕️</div>
+      <h2>Shifokorlar</h2>
+      <p id="cnt-doctors">—</p>
+    </div>
+    <div class="dashboard-card" onclick="location.href='patients.html'">
+      <div class="icon">🏥</div>
+      <h2>Bemorlar</h2>
+      <p id="cnt-patients">—</p>
+    </div>
+    <div class="dashboard-card" onclick="location.href='diseases.html'">
+      <div class="icon">🩺</div>
+      <h2>Tashxislar</h2>
+      <p id="cnt-diseases">—</p>
+    </div>
+    <div class="dashboard-card" style="border-top-color:#dc3545">
+      <div class="icon">⚠️</div>
+      <h2>Yuqori Xavf</h2>
+      <p id="cnt-risk" style="color:#dc3545">—</p>
+    </div>
+  </div>
+
+  <!-- AI Tahlil qutisi -->
+  <div class="ai-box">
+    <h3>🤖 AI Risk Prediction Tizimi</h3>
+    <p>Tizim bemorlarning yoshi asosida xavf darajasini avtomatik baholaydi:</p>
+    <p style="margin-top:8px">
+      <span class="badge badge-high">Yuqori xavf</span> — 65 yoshdan katta &nbsp;|&nbsp;
+      <span class="badge badge-medium">O'rta xavf</span> — 45–65 yosh &nbsp;|&nbsp;
+      <span class="badge badge-low">Past xavf</span> — 45 yoshdan kichik
+    </p>
+  </div>
+
+  <!-- So'nggi bemorlar -->
+  <div class="form-card" style="margin-top:20px">
+    <h3>🕐 So'nggi Ro'yxatga Olingan Bemorlar</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Ism</th>
+          <th>Yosh</th>
+          <th>Jins</th>
+          <th>AI Xavf</th>
+          <th>Sana</th>
+        </tr>
+      </thead>
+      <tbody id="recent-tbody">
+        <tr><td colspan="5" class="loading">Yuklanmoqda...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  &copy; 2026 CareTrack Clinic — MRMS | BTEC Full Stack Development
+</footer>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRMS — Shifokorlar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h2>🏥 MRMS — CareTrack Clinic</h2>
+  <div class="nav-right">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="doctors.html">Shifokorlar</a>
+    <a href="patients.html">Bemorlar</a>
+    <a href="diseases.html">Kasalliklar</a>
+    <span class="user-badge" id="user-badge">...</span>
+    <button class="btn-logout" onclick="logout()">Chiqish</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="page-header">
+    <div>
+      <h1>👨‍⚕️ Shifokorlar Boshqaruvi</h1>
+      <span>Klinika shifokorlari va ularning ixtisosliklari</span>
+    </div>
+    <div id="add-section">
+      <!-- Faqat admin ko'radi -->
+    </div>
+  </div>
+
+  <!-- Forma (admin uchun) -->
+  <div class="form-card" id="form-section" style="display:none">
+    <h3 id="form-title">Yangi Shifokor Qo'shish</h3>
+    <div class="form-grid">
+      <input id="d-name"       placeholder="Shifokor ismi *">
+      <input id="d-speciality" placeholder="Mutaxassislik *">
+      <input id="d-department" placeholder="Bo'lim *">
+      <input id="d-phone"      placeholder="Telefon">
+      <input id="d-email"      placeholder="Email" type="email">
+    </div>
+    <div class="form-actions">
+      <button onclick="saveDoctor()">💾 Saqlash</button>
+      <button onclick="resetForm()" style="background:#6c757d">✖ Bekor</button>
+    </div>
+    <div class="alert" id="form-alert"></div>
+  </div>
+
+  <!-- Qidiruv -->
+  <div class="search-bar">
+    <input id="search" placeholder="🔍 Ism, mutaxassislik bo'yicha qidiring..." style="max-width:340px;margin-top:0">
+    <button onclick="loadDoctors()" class="btn-sm" style="margin-top:0">Qidirish</button>
+  </div>
+
+  <!-- Jadval -->
+  <table>
+    <thead>
+      <tr>
+        <th>Shifokor</th>
+        <th>Mutaxassislik</th>
+        <th>Bo'lim</th>
+        <th>Telefon</th>
+        <th>Bemorlar</th>
+        <th id="actions-head" style="display:none">Amallar</th>
+      </tr>
+    </thead>
+    <tbody id="doctor-tbody">
+      <tr><td colspan="6" class="loading">Yuklanmoqda...</td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+<footer>&copy; 2026 CareTrack Clinic — MRMS</footer>
+
+<!-- Tahrirlash Modal -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal-box">
+    <h3>✏️ Shifokorni Tahrirlash</h3>
+    <input id="e-name"       placeholder="Shifokor ismi *">
+    <input id="e-speciality" placeholder="Mutaxassislik *">
+    <input id="e-department" placeholder="Bo'lim *">
+    <input id="e-phone"      placeholder="Telefon">
+    <input id="e-email"      placeholder="Email" type="email">
+    <div class="alert" id="edit-alert"></div>
+    <div class="modal-footer">
+      <button onclick="updateDoctor()">💾 Saqlash</button>
+      <button onclick="closeModal()" style="background:#6c757d">Bekor</button>
+    </div>
+  </div>
+</div>
+
+<script src="doctors.js"></script>
+</body>
+</html>

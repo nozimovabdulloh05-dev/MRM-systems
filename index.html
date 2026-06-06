@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRMS — Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-box">
+  <h1>🏥 MRMS</h1>
+  <p class="sub">Medical Records Management System<br>CareTrack Clinic</p>
+
+  <div class="demo-info">
+    <strong>Demo kirish ma'lumotlari:</strong>
+    admin / admin123 — Administrator<br>
+    clinician / clinic123 — Klinikchi<br>
+    receptionist / recep123 — Qabulxona
+  </div>
+
+  <input id="username" placeholder="Foydalanuvchi nomi" autocomplete="username">
+  <input id="password" type="password" placeholder="Parol" autocomplete="current-password">
+  <button onclick="login()" style="width:100%;margin-top:15px">Kirish</button>
+
+  <div id="msg"></div>
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>

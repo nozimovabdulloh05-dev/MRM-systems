@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRMS — Kasalliklar va Tashxislar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h2>🏥 MRMS — CareTrack Clinic</h2>
+  <div class="nav-right">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="doctors.html">Shifokorlar</a>
+    <a href="patients.html">Bemorlar</a>
+    <a href="diseases.html">Kasalliklar</a>
+    <span class="user-badge" id="user-badge">...</span>
+    <button class="btn-logout" onclick="logout()">Chiqish</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="page-header">
+    <div>
+      <h1>🩺 Kasalliklar va Tashxislar</h1>
+      <span>ICD kodlari bilan barcha tashxislar ro'yxati</span>
+    </div>
+  </div>
+
+  <!-- Receptionist uchun ruxsat yo'q xabari -->
+  <div class="access-denied" id="no-access" style="display:none">
+    🔒 Qabulxona xodimlari kasalliklar bo'limiga kirish huquqiga ega emas.
+  </div>
+
+  <!-- Forma (admin va clinician uchun) -->
+  <div class="form-card" id="form-section" style="display:none">
+    <h3>Yangi Tashxis Qo'shish</h3>
+    <p class="hint">ICD — Xalqaro Kasalliklar Tasnifi kodlari</p>
+    <div class="form-grid">
+      <input id="d-icd"       placeholder="ICD Kodi * (masalan: I10)">
+      <input id="d-name"      placeholder="Kasallik nomi *">
+      <select id="d-severity">
+        <option value="">Og'irlik darajasi *</option>
+        <option value="Low">🟢 Past (Low)</option>
+        <option value="Medium">🟡 O'rta (Medium)</option>
+        <option value="High">🔴 Yuqori (High)</option>
+      </select>
+      <select id="d-patient">
+        <option value="">Bemor tanlang *</option>
+      </select>
+    </div>
+    <textarea id="d-notes" placeholder="Izoh / Qaydlar (ixtiyoriy)" style="margin-top:10px"></textarea>
+    <div class="form-actions">
+      <button onclick="saveDisease()">💾 Saqlash</button>
+      <button onclick="resetDiseaseForm()" style="background:#6c757d">✖ Bekor</button>
+    </div>
+    <div class="alert" id="form-alert"></div>
+  </div>
+
+  <!-- Qidiruv va filtr -->
+  <div class="search-bar" id="search-bar" style="display:none">
+    <input id="search" placeholder="🔍 ICD kodi, kasallik nomi bo'yicha..." style="max-width:280px;margin-top:0">
+    <select id="filter-severity" style="max-width:180px;margin-top:0">
+      <option value="">Barcha darajalar</option>
+      <option value="High">🔴 Yuqori</option>
+      <option value="Medium">🟡 O'rta</option>
+      <option value="Low">🟢 Past</option>
+    </select>
+    <button onclick="loadDiseases()" class="btn-sm" style="margin-top:0">Qidirish</button>
+  </div>
+
+  <!-- Jadval -->
+  <table id="main-table" style="display:none">
+    <thead>
+      <tr>
+        <th>ICD Kodi</th>
+        <th>Kasallik / Tashxis</th>
+        <th>Og'irlik</th>
+        <th>Bemor</th>
+        <th>Sana</th>
+        <th>Izoh</th>
+        <th>Amallar</th>
+      </tr>
+    </thead>
+    <tbody id="disease-tbody">
+      <tr><td colspan="7" class="loading">Yuklanmoqda...</td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+<footer>&copy; 2026 CareTrack Clinic — MRMS</footer>
+
+<!-- Tahrirlash Modal -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal-box">
+    <h3>✏️ Tashxisni Tahrirlash</h3>
+    <input id="e-icd"   placeholder="ICD Kodi *">
+    <input id="e-name"  placeholder="Kasallik nomi *">
+    <select id="e-severity">
+      <option value="">Og'irlik darajasi</option>
+      <option value="Low">🟢 Past (Low)</option>
+      <option value="Medium">🟡 O'rta (Medium)</option>
+      <option value="High">🔴 Yuqori (High)</option>
+    </select>
+    <select id="e-patient"><option value="">Bemor tanlang</option></select>
+    <textarea id="e-notes" placeholder="Izoh"></textarea>
+    <div class="alert" id="edit-alert"></div>
+    <div class="modal-footer">
+      <button onclick="updateDisease()">💾 Saqlash</button>
+      <button onclick="closeModal()" style="background:#6c757d">Bekor</button>
+    </div>
+  </div>
+</div>
+
+<script src="diseases.js"></script>
+</body>
+</html>
